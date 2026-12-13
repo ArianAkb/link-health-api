@@ -1,5 +1,7 @@
 # Link Health API
 
+[![tests](https://github.com/ArianAkb/link-health-api/actions/workflows/tests.yml/badge.svg)](https://github.com/ArianAkb/link-health-api/actions/workflows/tests.yml)
+
 A small FastAPI service for checking whether a URL is reachable, and how long it takes to respond. It is a minimal synthetic-monitoring primitive: hand it a URL, get back reachability, HTTP status, and latency in milliseconds.
 
 ## Endpoints
@@ -72,13 +74,15 @@ docker run --rm -p 8000:8000 link-health-api
 
 The image runs `uvicorn` on `0.0.0.0:8000`, with `PYTHONUNBUFFERED=1` and `PYTHONDONTWRITEBYTECODE=1` so logs stream immediately and no `.pyc` files are written into the container.
 
-## Tests
+## Tests and CI
 
 ```bash
 pytest -v
 ```
 
 The suite covers the health endpoint, a successful probe, timeout handling, and invalid-URL rejection (`422`), using `monkeypatch` to replace the HTTP client so tests run without network access.
+
+Every push and pull request runs the same suite in GitHub Actions (`.github/workflows/tests.yml`), so a regression shows up on the commit that introduced it rather than at review time.
 
 ## Design notes and limitations
 
