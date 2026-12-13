@@ -72,28 +72,13 @@ docker run --rm -p 8000:8000 link-health-api
 
 The image runs `uvicorn` on `0.0.0.0:8000`, with `PYTHONUNBUFFERED=1` and `PYTHONDONTWRITEBYTECODE=1` so logs stream immediately and no `.pyc` files are written into the container.
 
-## Tests and CI
+## Tests
 
 ```bash
 pytest -v
 ```
 
 The suite covers the health endpoint, a successful probe, timeout handling, and invalid-URL rejection (`422`), using `monkeypatch` to replace the HTTP client so tests run without network access.
-
-A GitLab CI pipeline runs the same suite on every push:
-
-```yaml
-image: python:3.12-slim
-stages: [test]
-
-pytest:
-  stage: test
-  before_script:
-    - python -m pip install --upgrade pip
-    - pip install -r requirements.txt pytest==8.3.4
-  script:
-    - pytest -v
-```
 
 ## Design notes and limitations
 
@@ -103,5 +88,3 @@ pytest:
 - **No metrics yet.** Latency is returned per response but not recorded over time.
 
 **Roadmap:** batch checks, a Prometheus `/metrics` endpoint with per-target latency and success counters, and scheduled checks that turn repeated failures into alerts — the pieces that would make this a real synthetic monitor instead of a single request.
-
-
