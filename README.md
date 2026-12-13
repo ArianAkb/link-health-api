@@ -104,6 +104,4 @@ pytest:
 
 **Roadmap:** batch checks, a Prometheus `/metrics` endpoint with per-target latency and success counters, and scheduled checks that turn repeated failures into alerts — the pieces that would make this a real synthetic monitor instead of a single request.
 
-## License
 
-MIT
